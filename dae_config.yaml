@@ -1,0 +1,28 @@
+# Denoising Autoencoder (DAE) Configuration file
+
+
+# --- Model Architecture Parameters ---
+architecture:
+  # Input dimension should match the number of your anonymous features
+  input_dim: 873
+  
+  encoder_layers: [325, 177] 
+  decoder_layers: [325]       
+  activation_function: 'relu'      
+
+# --- Training Process Parameters ---
+training:
+  learning_rate: 0.0001           
+  batch_size: 1024                
+  num_epochs: 50                 
+  optimizer: 'adam'              
+  weight_decay: 0.00001           # L2 regularization to prevent overfitting
+
+# --- Denoising Parameters ---
+denoising:
+  noise_type: 'masking'          # Noise type: 'masking' or 'gaussian'
+  masking_ratio: 0.2             # Masking noise ratio: randomly set 20% of input features to 0
+  gaussian_noise_std: 0.1        # Standard deviation of Gaussian noise (used only when noise_type is 'gaussian')
+
+# --- Device Configuration ---
+device: 'cuda'                   

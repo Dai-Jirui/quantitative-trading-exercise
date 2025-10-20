@@ -1,0 +1,20 @@
+# Data files - usually too large for Git
+*.parquet
+*.csv
+*.pdf
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment files (if you have them)
+.env
+venv/
+.venv/
+
+# IDE/Editor specific files
+.vscode/
+.idea/
+
+# Trained models - these are outputs, not source code
+models/

@@ -1,0 +1,31 @@
+# LightGBM model configuration file
+
+# --- Parameters controlling the training process ---
+training_params:
+  num_boost_round: 2000        # Maximum number of boosting (iteration) rounds.
+  stopping_rounds: 50          # Early stopping rounds. If the validation score does not improve for 50 rounds, training will stop.
+  verbose_eval: 100            # Print evaluation results every 100 rounds.
+
+# --- Parameters defining the LightGBM model architecture and behavior ---
+model_params:
+  device: 'gpu'                  
+
+  # Core parameters
+  objective: 'regression_l1'   # Objective function: 'regression_l1' (MAE) is insensitive to anomalies. 
+  metric: 'mae'                # Evaluation metric: consistent with the objective function.
+  boosting_type: 'gbdt'        # Boosting type: traditional gradient boosting decision tree.
+  
+  learning_rate: 0.01          # Learning rate: also known as step size shrinkage. Smaller values typically require more boosting rounds but may yield higher accuracy.
+  num_leaves: 30               # Maximum number of leaves in one tree.
+  max_depth: -1                # Maximum depth of the tree. -1 means no limit.
+
+  n_jobs: -1                   # Number of parallel threads to use. -1 means using all available CPU cores.
+  seed: 0                      # Random seed for reproducibility.
+  verbose: -1                  
+
+  reg_alpha: 0.1               # L1 regularization.
+  reg_lambda: 0.1              # L2 regularization.
+
+
+  subsample: 0.8               # Proportion of data samples to use for training each tree.
+  colsample_bytree: 0.8        # Proportion of features to use for training each tree.
